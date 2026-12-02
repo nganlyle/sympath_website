@@ -471,38 +471,6 @@
   }
   .faq-item.open .faq-a { max-height: 640px; padding: 0 24px 22px; }
 
-  /* ── EARLY ACCESS ── */
-  #early-access { padding: 100px 0; background: var(--bg); border-top: 1px solid var(--border); }
-
-  .access-box {
-    background: var(--teal);
-    border-radius: var(--radius-card);
-    padding: 64px 48px;
-    text-align: center;
-    position: relative; overflow: hidden;
-  }
-
-  .access-box h2 { color: #fff; margin-bottom: 12px; }
-  .access-box .section-intro { color: rgba(255,255,255,0.78); margin: 0 auto 36px; }
-
-  .signup-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
-
-  .signup-form input {
-    flex: 1; background: rgba(255,255,255,0.15);
-    border: 1.5px solid rgba(255,255,255,0.4);
-    border-radius: var(--radius-pill);
-    padding: 13px 22px;
-    font-family: var(--sans); font-size: 14px; color: #fff; outline: none;
-    transition: border-color 0.2s;
-  }
-  .signup-form input::placeholder { color: rgba(255,255,255,0.55); }
-  .signup-form input:focus { border-color: #fff; }
-
-  .form-note {
-    font-size: 12px; color: rgba(255,255,255,0.55);
-    margin-top: 14px; letter-spacing: 0.03em;
-  }
-
   /* ── CONTACT ── */
   #contact { padding: 100px 0; background: var(--bg-white); border-top: 1px solid var(--border); }
 
@@ -573,8 +541,6 @@
     .hero-teal { padding: 56px 16px 40px; }
     .hero-card-wrap { padding: 32px 16px; }
     .features-grid, .steps, .mockup-row, .contact-grid { grid-template-columns: 1fr; }
-    .access-box { padding: 40px 20px; }
-    .signup-form { flex-direction: column; }
   }
 </style>
 </head>
@@ -589,6 +555,7 @@
     <li><a href="#screenshots">How it works</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Join the beta</a></li>
   </ul>
 </nav>
 
@@ -598,9 +565,12 @@
     <div class="hero-wordmark">Sympath</div>
     <p class="hero-tagline">Understand your body's signals.</p>
     <p class="hero-support">Real-time physiological data for research and discovery. Stream continuous, high-quality signals with visualization, recording, and export tools. For iPhone and Android.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-white">Join the beta</a>
+      <a href="#features" class="btn-outline-white">See features</a>
+    </div>
   </div>
 
-  <!-- App video -->
   <!-- App videos -->
   <div class="hero-card-wrap">
     <div class="hero-video-wrap fade-in" style="display:flex;gap:64px;justify-content:center;align-items:flex-start;flex-wrap:wrap;">
@@ -631,8 +601,8 @@
     <div class="mission-inner fade-in">
       <div class="section-tag">Our Mission</div>
       <div class="mission-text">
-        <p>Continuous physiological monitoring outside specialized settings is still new, and what it might reveal about health and disease remains an open question. Answering that question requires data - high quality signals from real people, across real conditions.</p>
-        <p>We believe progress in the science and applications of continuous physiological monitoring depends on openness - in tools, in data, and in who gets to contribute. Sympath exists to provide open, affordable tools for researchers, clinicians, and individuals - and to build toward a new framework for participatory science - one in which more people have the ability to generate high-quality data and to contribute to something with the potential for wider impact.</p>
+        <p>Continuous physiological monitoring outside specialized settings is still new, and what it might reveal about health and disease remains an open question. Answering that question requires data — high-quality signals from real people, across real conditions.</p>
+        <p>We believe progress in the science and applications of continuous physiological monitoring depends on openness — in tools, in data, and in who gets to contribute. Sympath exists to provide open, affordable tools for researchers, clinicians, and individuals, and to build toward a new framework for participatory science: one in which more people have the ability to generate high-quality data and to contribute to something with the potential for wider impact.</p>
       </div>
     </div>
   </div>
@@ -761,7 +731,7 @@
           What hardware does Sympath use?
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-a">Sympath-compatible devices are Viatom-branded pulse oximeters, manufactured by Shenzhen Viatom Technology Co. They are Health Canada licensed and FDA cleared. Two sensor options are available: fingertip sensors, which are economical and suited for shorter recording sessions, and ring sensors, designed for comfort during longer recordings. Both connect via Bluetooth to iPhones and to Android phones and tablets.</div>
+        <div class="faq-a">Sympath-compatible devices are Viatom-branded pulse oximeters, manufactured by Shenzhen Viatom Technology Co. They are Health Canada licensed and FDA cleared. Two sensor options are available: fingertip sensors, which are economical and suited for shorter recording sessions, and ring sensors, designed for comfort during longer recordings. Both connect via Bluetooth to iPhones and to Android phones and tablets. Models currently supported: O2Ring, O2M, Checkme O2 Max, and Oxyfit.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
@@ -831,7 +801,7 @@
         <div class="section-tag">Contact</div>
         <h2>Get in touch.</h2>
         <p>Sympath is an independent Canadian health technology project, developed in the sunny Okanagan Valley of British Columbia. It was built by a practicing physician and data science enthusiast who, unable to find an affordable tool for her own projects, decided to build one herself.</p>
-        <p>Questions? Comments? We'd love to hear from you.</p>
+        <p>Questions? Comments? Want to join the beta? We'd love to hear from you. If you're interested in testing, let us know whether you use an iPhone or Android.</p>
 
       </div>
       <div id="contact-success" style="display:none;" class="fade-in">
@@ -917,13 +887,6 @@
   }, { threshold: 0.08 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-  function handleSignup(e) {
-    e.preventDefault();
-    const msg = document.getElementById('signup-msg');
-    msg.textContent = "You're on the list — we'll be in touch!";
-    msg.style.color = '#fff';
-    document.getElementById('email-input').value = '';
-  }
 
 
 </script>
