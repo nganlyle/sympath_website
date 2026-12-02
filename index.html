@@ -469,7 +469,7 @@
     padding: 0 24px; font-size: 14px; color: var(--text-muted);
     line-height: 1.7; font-weight: 300;
   }
-  .faq-item.open .faq-a { max-height: 200px; padding: 0 24px 22px; }
+  .faq-item.open .faq-a { max-height: 640px; padding: 0 24px 22px; }
 
   /* ── EARLY ACCESS ── */
   #early-access { padding: 100px 0; background: var(--bg); border-top: 1px solid var(--border); }
@@ -692,7 +692,7 @@
           <path d="M11 16 C12 13 14 11 16 13 C18 15 20 17 21 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
         <h3>Hardware</h3>
-        <p>Available in fingertip and ring-form sensors, compatible devices are Health Canada licensed (MDL) and FDA cleared pulse oximeters.</p>
+        <p>Available in fingertip and ring-form sensors, compatible devices are Health Canada licensed (MDL) and FDA cleared pulse oximeters. Recordings stored on the sensor itself can also be downloaded in the app.</p>
       </div>
     </div>
 
@@ -779,6 +779,20 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
+          Can I record overnight?
+          <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-a">On Android, yes — Sympath keeps recording in the background, even with the screen off. On iPhone, iOS can pause apps that run in the background for a long time, so live recordings may stop partway through the night if the screen locks. For long recordings on iPhone, keep Sympath open with the screen on (set Auto-Lock to Never) and keep the phone plugged in. We're working on improving this. If your sensor keeps its own onboard recordings, you can also download those afterwards.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can Sympath download recordings stored on the sensor?
+          <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. Some compatible sensors, such as the O2Ring, keep their own recordings in memory, even when no phone is connected — for example, when worn overnight. These onboard recordings are a feature of the sensor itself and contain summary readings (SpO₂, pulse rate, and motion) every 4 seconds, not the full waveform. The sensor keeps only its few most recent recordings, replacing the oldest. Sympath can download them and convert them to CSV, and also keeps the original file.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
           What does Sympath export?
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
@@ -789,21 +803,21 @@
           Can I record PPG and raw optical data simultaneously?
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-a">No — Sympath operates in two recording modes: PPG mode, which captures the processed waveform, and Raw mode, which captures the raw optical data (IR and Red channels). Only one mode can be active at a time. In both modes, clinical metrics including SpO₂, pulse rate, and motion are available, though their characteristics differ between modes. Clinical event logs can be recorded simultaneously with either mode.</div>
+        <div class="faq-a">No — Sympath records in one of two modes at a time. PPG mode captures the processed waveform along with SpO₂, pulse rate, perfusion index, and motion. Raw mode captures the raw optical data (IR and Red channels). To keep the raw signal complete, Raw mode doesn't stream vital signs during the recording; instead, it saves a snapshot of them at the start and end. Clinical event logs can be recorded alongside either mode.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           How does data collection differ between PPG and Raw mode?
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-a">The two modes differ in both waveform sampling rate and the frequency at which clinical metrics are reported. In PPG mode, the processed waveform is sampled at 125 Hz and clinical metrics (SpO₂, pulse rate, motion, and others) are reported at 4 Hz. In Raw mode, the optical data is sampled at 150 Hz and clinical metrics are reported at 1 Hz.</div>
+        <div class="faq-a">In PPG mode, the processed waveform is sampled at 125 Hz, and vital signs (SpO₂, pulse rate, perfusion index, and motion) are updated about once per second. In Raw mode, the IR and Red optical channels are sampled at 150 Hz, and vital signs are captured only at the start and end of the recording, so that no waveform data is lost.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
-          When will Sympath be available?
+          Can I try Sympath?
           <span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-a">Sympath is planned for launch toward the end of 2026 or early 2027. Get in touch if you'd like to be notified when Sympath becomes available.</div>
+        <div class="faq-a">Sympath is in beta testing now on iPhone and Android. If you'd like to join the beta, get in touch using the contact form below.</div>
       </div>
     </div>
   </div>
